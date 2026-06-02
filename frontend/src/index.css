@@ -1,0 +1,114 @@
+@import 'tailwindcss';
+
+/* Design tokens — mirrored as CSS variables for custom CSS / documentation */
+@theme {
+  --font-sans: Inter, ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
+  --font-serif: Georgia, 'Times New Roman', Times, serif;
+
+  --color-eng-bg: #ffffff;
+  --color-eng-surface: #ffffff;
+  --color-eng-text: #2d2a26;
+  --color-eng-text-muted: #5c5248;
+  --color-eng-accent: #8b3a2b;
+  --color-eng-border: #2f2a25;
+  --color-eng-olive: #5f6b50;
+  --color-eng-gold: #c69320;
+  --color-eng-blue: #2d6073;
+  --color-eng-teal-muted: #3d5a5f;
+
+  --color-eng-badge-red-bg: #d9cfbb;
+  --color-eng-badge-yellow-bg: #d8d3bf;
+  --color-eng-badge-gray-bg: #d8d2c5;
+  --color-eng-badge-blue-bg: #d4dde0;
+  --color-eng-badge-olive-bg: #d4d5c8;
+  --color-eng-badge-green-bg: #c8d4c4;
+
+  --shadow-eng-card: 0 1px 0 rgba(47, 42, 37, 0.06);
+}
+
+:root {
+  --eng-bg: #ffffff;
+  --eng-surface: #ffffff;
+  --eng-text: #2d2a26;
+  --eng-text-muted: #5c5248;
+  --eng-accent: #8b3a2b;
+  --eng-border: #2f2a25;
+  --eng-olive: #5f6b50;
+  --eng-gold: #c69320;
+  --eng-blue: #2d6073;
+  --eng-tab-underline: #8b3a2b;
+  color-scheme: only light;
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    font-family: var(--font-sans);
+    background-color: var(--eng-bg);
+    color: var(--eng-text);
+  }
+
+  #root {
+    min-height: 100dvh;
+  }
+}
+
+@layer components {
+  /* Uppercase section / label treatment */
+  .eng-label {
+    @apply text-[10px] font-semibold uppercase tracking-[0.2em] text-eng-text-muted;
+  }
+
+  .eng-section-title {
+    @apply text-xs font-bold uppercase tracking-[0.18em] text-eng-accent;
+  }
+
+  .eng-table-head {
+    @apply border-b border-eng-border pb-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-eng-text-muted;
+  }
+
+  .eng-table-cell {
+    @apply py-4 align-middle text-sm text-eng-text;
+  }
+
+  .eng-footer-note {
+    @apply border-l-4 border-eng-accent pl-4 text-sm leading-relaxed text-eng-text-muted;
+  }
+
+  .eng-card-interactive {
+    @apply transition-transform duration-200 ease-out hover:scale-[1.02] hover:shadow-sm;
+  }
+
+  .eng-tab-link {
+    @apply relative pb-3 text-xs font-bold uppercase tracking-[0.14em] text-eng-text transition-colors duration-200;
+  }
+
+  .eng-tab-link[data-active='true'] {
+    @apply text-eng-text;
+  }
+
+  .eng-tab-link[data-active='false'] {
+    @apply text-eng-text/80 hover:text-eng-text;
+  }
+
+  .eng-tab-underline {
+    @apply pointer-events-none absolute bottom-0 left-0 h-[3px] w-full origin-left scale-x-0 rounded-full bg-eng-accent transition-transform duration-300 ease-out;
+  }
+
+  .eng-tab-link[data-active='true'] .eng-tab-underline {
+    @apply scale-x-100;
+  }
+}
